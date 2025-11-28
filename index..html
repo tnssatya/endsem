@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Protal Card</title>
+  <style>
+    :root {
+      --card-bg: #fff;
+      --accent: #2563eb;
+      --muted: #6b7280;
+      --radius: 10px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body {
+      height: 100%;
+      margin: 0;
+      background: #f3f4f6;
+      display: grid;
+      place-items: center;
+    }
+
+    .card {
+      width: 450%;
+      max-width: 520px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 28px rgba(9,10,12,0.08);
+      padding: 1.25rem;
+      box-sizing: border-box;
+    }
+
+    .card h3 {
+      margin: 0 0 0.75rem 0;
+      text-align: center;
+      font-size: 1.25rem;
+      letter-spacing: 0.2px;
+      color: #111827;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 8px 18px rgba(37,99,235,0.18);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #d1d5db;
+      color: #111827;
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 0.6rem;
+      color: #065f46;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 240ms ease, transform 240ms ease;
+      min-height: 1.1rem;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-labelledby="card-title">
+    <h3 id="card-title">protal</h3>
+
+    <form id="cardForm" autocomplete="off">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Enter name" required />
+      </div>
+
+      <div class="field">
+        <label for="id">ID</label>
+        <input id="id" name="id" type="text" placeholder="Enter ID" required />
+      </div>
+
+      <div class="field">
+        <label for="year">Year</label>
+        <input id="year" name="year" type="number" placeholder="e.g. 2025" min="1900" max="9999" required />
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" id="clearBtn" class="btn btn-secondary">Clear</button>
+      </div>
+
+      <div id="message" class="message" aria-live="polite" role="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('cardForm');
+    const message = document.getElementById('message');
+    const clearBtn = document.getElementById('clearBtn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Simple collect of values
+      const data = {
+        name: form.name.value.trim(),
+        id: form.id.value.trim(),
+        year: form.year.value.trim()
+      };
+
+      // Basic validation (already required by inputs)
+      if (!data.name || !data.id || !data.year) {
+        message.textContent = 'Please fill all fields';
+        message.classList.add('show');
+        setTimeout(() => message.classList.remove('show'), 2500);
+        return;
+      }
+
+      // Simulate save
+      // (replace with real save logic / fetch as needed)
+      console.log('Saved:', data);
+
+      message.textContent = 'Saved';
+      message.classList.add('show');
+
+      // briefly show the message then hide
+      setTimeout(() => {
+        message.classList.remove('show');
+      }, 2500);
+
+      // reset form if you want
+      form.reset();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      form.reset();
+      message.textContent = '';
+      message.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
